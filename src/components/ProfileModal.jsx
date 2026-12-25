@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { imagePositionStyle } from '../utils/imagePosition'
 
 const PLACEHOLDER_COPY = [
@@ -65,7 +66,7 @@ export default function ProfileModal({ person, chrome, onClose, shape = 'portrai
   const missing = chrome.profileMissing
   const hasMissing = ![profile, familyInfo, fundsNeeded, favoriteVerse, facebookUrl].every(Boolean)
 
-  return (
+  return createPortal(
     <div className="profile-overlay" onClick={onClose}>
       <div
         className={shape === 'landscape' ? 'profile-modal landscape' : 'profile-modal'}
@@ -105,6 +106,7 @@ export default function ProfileModal({ person, chrome, onClose, shape = 'portrai
         </section>
         {hasMissing ? <p className="profile-note">{chrome.profileEmpty}</p> : null}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

@@ -530,10 +530,11 @@ h3 { font-size: 1.35rem; }
 .profile-overlay {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 80;
   display: grid;
   place-items: center;
   padding: 1.2rem;
+  overflow: auto;
   background:
     radial-gradient(circle at 12% 10%, rgba(144, 24, 27, 0.28), transparent 32%),
     radial-gradient(circle at 88% 88%, rgba(15, 107, 60, 0.24), transparent 30%),
@@ -543,7 +544,7 @@ h3 { font-size: 1.35rem; }
 .profile-modal {
   position: relative;
   width: min(720px, 100%);
-  max-height: min(88vh, 860px);
+  max-height: calc(100dvh - 2.4rem);
   overflow: auto;
   background:
     linear-gradient(165deg, #fff8f1 0%, #f6e4d6 46%, #e5efe8 100%);
